@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to use Rezoom</title>
+  <link rel="stylesheet" href="guide.css">
+  <script type="module" src="guide.js"></script>
+</head>
+<body>
+  <nav aria-label="Guide sections">
+    <a href="#start">First match</a>
+    <a href="#keys">Get an API key</a>
+    <a href="#cloud">Connect a key</a>
+    <a href="#ollama">Ollama</a>
+    <a href="#match">Check match</a>
+    <a href="#tailor">Tailor and download</a>
+    <a href="#referrals">Referrals</a>
+  </nav>
+  <main>
+    <section id="start">
+      <header><img src="icons/icon48.png" alt="" width="36" height="36">Rezoom <span>1 / 7</span></header>
+      <h1>How to use Rezoom</h1>
+      <p class="intro">Check a job posting against your resume, then make a copy for that job.</p>
+      <h2>Open the panel</h2>
+      <ol>
+        <li>On your computer, open Chrome. On the Rezoom page in the Chrome Web Store, click <b>Add to Chrome</b>, then <b>Add extension</b>.</li>
+        <li>Open the job posting. Click the puzzle piece beside the address bar, then <b>Rezoom</b>. The panel opens on the right. Use the pin beside its name to keep it handy.</li>
+        <li>Click <b>Upload a resume</b> and pick a Word (.docx), PDF or text file. If your PDF is a scan, use the Word version or a PDF where you can select the words.</li>
+      </ol>
+      <div class="shots two">
+        <figure class="shot"><a href="guide-images/upload.png"><img src="guide-images/upload.png" alt="Upload a resume is outlined in orange."></a><figcaption>Click Upload a resume.</figcaption></figure>
+        <figure class="shot"><a href="guide-images/start.png"><img src="guide-images/start.png" alt="The provider button at the top right is outlined in orange."></a><figcaption>Click the provider button.</figcaption></figure>
+      </div>
+      <h2>Pick one way to connect</h2>
+      <p>Click the button at the top right of the panel. It may say <b>Ollama offline</b>. Under <b>AI provider</b>, choose one option.</p>
+      <div class="choices">
+        <a href="#keys"><strong>ChatGPT, Claude or Grok</strong>Use a private code called an API key. Your chosen service receives resume and job text. It may charge you. <span>Page 2</span></a>
+        <a href="#ollama"><strong>Ollama (local)</strong>Run the checks on your computer. You’ll install a free app and download a model. <span>Page 4</span></a>
+      </div>
+    </section>
+    <section id="keys">
+      <header>Rezoom <span>2 / 7</span></header>
+      <h2 class="title">Get a ChatGPT, Claude or Grok API key</h2>
+      <p class="intro">An API key is a private code that lets Rezoom use your account. You only need one key, from the service you choose.</p>
+      <h2>Get your key</h2>
+      <p>Open the link for your choice and sign in. If prompted, create an account and set up billing. Your chat subscription and API charges are separate.</p>
+      <div class="provider-key">
+        <div><h3>ChatGPT (OpenAI)</h3>
+        <p>Open <a href="https://platform.openai.com/api-keys">OpenAI API keys</a>. Choose your project if asked. At the top right, click <b>Create new secret key</b>. Enter a name and click <b>Create secret key</b>.</p></div>
+        <figure class="shot"><a href="guide-images/openai-key.png"><img src="guide-images/openai-key.png" alt="The Create new secret key button is outlined."></a><figcaption><a href='https://help.openai.com/en/articles/9186755-managing-projects-in-the-api-platform'>OpenAI Help Center</a></figcaption></figure>
+      </div>
+      <div class="provider-key">
+        <div><h3>Claude (Anthropic)</h3>
+        <p>Open <a href="https://platform.claude.com/keys/api-keys">Claude API keys</a>. At the top right, click <b>Create key</b>. If you see other connection options, choose <b>Somewhere else</b> or <b>Continue with an API key</b>. Enter a name, pick a workspace and click <b>Create key</b> in the form.</p></div>
+        <figure class="shot"><a href="guide-images/claude-key.png"><img src="guide-images/claude-key.png" alt="The Create key button is outlined."></a><figcaption><a href='https://devblogs.dewiride.com/blog/how-to-get-a-claude-api-key'>Dewiride screenshot</a> · <a href='https://platform.claude.com/docs/en/get-api-key'>Claude instructions</a></figcaption></figure>
+      </div>
+      <div class="provider-key">
+        <div><h3>Grok</h3>
+        <p>Open <a href="https://console.x.ai/team/default/api-keys">Grok API keys</a>. Pick your team and add credits if needed. At the top right, click <b>Create API key</b>. Enter a name and confirm.</p></div>
+        <figure class="shot"><a href="guide-images/grok-key.png"><img src="guide-images/grok-key.png" alt="The Create API key button is outlined."></a><figcaption><a href='https://developer.puter.com/tutorials/how-to-get-grok-api-key/'>Puter screenshot</a> · <a href='https://docs.grok.com/developers/quickstart'>Grok instructions</a></figcaption></figure>
+      </div>
+      <div class="provider-key copy-key">
+        <div><h3>Copy the key before closing the window</h3>
+        <p>Name it <b>Rezoom</b>. If the service offers limited access, make sure the key can still run your selected model. When the key appears, click <b>Copy</b>, <b>Copy key</b> or the icon with two overlapping squares. Keep it private, like a password.</p></div>
+        <figure class="shot"><a href="guide-images/copy-key.png"><img src="guide-images/copy-key.png" alt="The Copy button beside the new key is outlined."></a><figcaption><a href="https://help.openai.com/en/articles/9186755-managing-projects-in-the-api-platform">OpenAI Help Center</a></figcaption></figure>
+      </div>
+      <p><a href="#cloud">Next: paste the key into Rezoom</a></p>
+    </section>
+    <section id="cloud">
+      <header>Rezoom <span>3 / 7</span></header>
+      <h2 class="title">Paste the key into Rezoom</h2>
+      <p class="intro">The same three controls work for ChatGPT, Claude and Grok.</p>
+      <div class="with-shot">
+        <figure class="shot"><a href="guide-images/connect.png"><img src="guide-images/connect.png" alt="AI provider is marked 1, the masked API key field 2, and Allow and connect 3."></a><figcaption>Rezoom with a sample key hidden by dots.</figcaption></figure>
+        <div>
+      <ol>
+        <li>Return to your job tab. Open Rezoom and click the button in the top right. Choose your service under <b>AI provider</b>.</li>
+        <li>Leave <b>API model ID</b> as it is. Paste the key into the <b>API key</b> box below the notice.</li>
+        <li>Read what will be shared. Click <b>Allow and connect</b>, then <b>Allow</b> when Chrome asks for access to the provider’s website.</li>
+        <li>Click <b>Check match</b> to try your key. This is the first request that uses your account. <b>Generate resume</b> can also send the experience you type.</li>
+      </ol>
+          <div class="example">
+            <b>Chrome permission prompt</b>
+            <p>Look for your provider’s address, then click <b>Allow</b>. If you’ve already granted permission, continue to <b>Check match</b>.</p>
+            <div class="prompt-example" aria-label="Simplified example. When Chrome asks for access, choose Allow."><small>Simplified example</small><span>Cancel</span><b>Allow</b></div>
+          </div>
+        </div>
+      </div>
+      <aside><b>When you finish</b><br>Choose <b>Disconnect and forget key</b> in the provider menu. Switching providers or restarting Chrome also clears the key. If a key stops working, check your balance and model access, then reconnect.</aside>
+      <figure class="shot"><a href="guide-images/disconnect.png"><img src="guide-images/disconnect.png" alt="Disconnect and forget key is outlined."></a><figcaption>Open the provider menu to forget the key.</figcaption></figure>
+    </section>
+    <section id="ollama">
+      <header>Rezoom <span>4 / 7</span></header>
+      <h2 class="title">Connect Ollama on your computer</h2>
+      <p class="intro">Ollama runs the checks on your computer without an API key. You’ll need internet access for the first setup. A model is the part of Ollama that reads your resume.</p>
+      <div class="with-shot">
+        <figure class="shot"><a href="guide-images/ollama.png"><img src="guide-images/ollama.png" alt="Ollama provider is marked 1, refresh 2, and the installed model list 3."></a></figure>
+        <div>
+      <h2>Install Ollama</h2>
+      <ol>
+        <li>Go to <a href="https://ollama.com/download">ollama.com/download</a>. Choose your system, open the downloaded installer and follow the prompts.</li>
+        <li>Choose <b>Ollama (local)</b> in Rezoom. If you see <b>Ollama ready</b> and a model is listed, skip to the last step.</li>
+        <li>On Mac or Windows, quit Ollama from the menu bar or system tray. Search for <b>Terminal</b> on Mac or <b>PowerShell</b> on Windows and open it. On Linux, open Terminal.</li>
+      </ol>
+        </div>
+      </div>
+      <h2>Let Rezoom talk to Ollama</h2>
+      <p class="screen">Copy the line for your computer below. Paste it into the window you opened and press Enter. Leave that window open.</p>
+      <p class="print">In the panel, copy the address beginning with <b>chrome-extension://</b>. Replace <b>YOUR_ADDRESS</b> below with that whole address. Paste the line for your computer, press Enter and leave the window open.</p>
+      <div class="command">
+        <b>Mac or Linux · Terminal</b>
+        <code>OLLAMA_ORIGINS='YOUR_ADDRESS' OLLAMA_NO_CLOUD=1 ollama serve</code>
+      </div>
+      <div class="command">
+        <b>Windows · PowerShell</b>
+        <code>$env:OLLAMA_ORIGINS='YOUR_ADDRESS'; $env:OLLAMA_NO_CLOUD='1'; ollama serve</code>
+      </div>
+      <p><b>Linux only</b> · If Ollama starts automatically, run <code>sudo systemctl stop ollama</code> before the Terminal line above. This stops the running copy so you can start one with the new settings.</p>
+      <h2>Choose a model</h2>
+      <p>If your list is empty, open a <b>second</b> Terminal or PowerShell window. Paste this line and press Enter. Wait for the download to finish.</p>
+      <div class="command"><code>ollama pull qwen3:4b</code></div>
+      <p><b>Last step</b> · In the panel, click the round arrow beside <b>Installed model</b>. Pick a model and click <b>Check match</b>. If Ollama is offline, check the first window is still running. <a href="https://docs.ollama.com/faq">Ollama help</a></p>
+    </section>
+    <section id="match">
+      <header>Rezoom <span>5 / 7</span></header>
+      <h2 class="title">Check the job</h2>
+      <ol>
+        <li>Go back to the job tab. If it shows several jobs, highlight just the description you want. Click the Rezoom icon on that tab.</li>
+        <li>Click <b>Check match</b> <b>(1)</b>. Read your result <b>(2)</b> and look under <b>Job skills</b> <b>(3)</b>.</li>
+      </ol>
+      <figure class="shot"><a href="guide-images/match.png"><img src="guide-images/match.png" alt="Check match is marked 1, the verdict 2, and Job skills 3."></a></figure>
+      <div class="example">
+        <p><b>Matched</b> · The panel shows a line from your resume that supports the skill.</p>
+        <p><b>Missing</b> · The panel couldn’t find enough evidence. You may have that skill and need to describe it more clearly.</p>
+      </div>
+      <p><b>Exact Match</b> means all the items found have support. <b>Matches</b> means at least 60% of the required items have support. <b>Does not match</b> means fewer do. If the posting lists only preferences, the panel counts those. Check <b>Other requirements</b> for education or experience.</p>
+    </section>
+    <section id="tailor">
+      <header>Rezoom <span>6 / 7</span></header>
+      <h2 class="title">Make a copy for the job</h2>
+      <p class="intro">Use the job’s wording to describe work you’ve actually done. Your original file stays intact.</p>
+      <div class="with-shot">
+        <figure class="shot"><a href="guide-images/tailor.png"><img src="guide-images/tailor.png" alt="Add relevant experience is marked 1, the experience box 2, and Generate resume 3."></a></figure>
+        <div>
+      <ol>
+        <li>Under <b>Tailor a copy</b>, open <b>Add relevant experience</b> if you have a missing skill. Put each skill on its own line, followed by a colon and an example of how you used it.</li>
+      </ol>
+      <div class="example"><b>Example</b><br>Unit testing: Wrote tests for the checkout page to catch payment errors.</div>
+      <ol start="2">
+        <li>For a PDF, keep <b>Original</b> under <b>PDF pages</b> to keep the layout. Choosing another page count rearranges the text and may change fonts and links.</li>
+        <li>Click <b>Generate resume</b>. Open <b>Review edits</b> and check each change. Look at the <b>Tailored resume verdict</b> to see remaining gaps.</li>
+        <li>Click the down arrow beside <b>Generate resume</b>. Choose a file format and click <b>Download</b>. Open the file in Downloads and check it before applying.</li>
+      </ol>
+        </div>
+      </div>
+      <div class="shots two">
+        <figure class="shot"><a href="guide-images/review.png"><img src="guide-images/review.png" alt="Review edits is marked 1 and the download arrow 2."></a><figcaption>Open Review edits, then click the download arrow.</figcaption></figure>
+        <figure class="shot"><a href="guide-images/download.png"><img src="guide-images/download.png" alt="The file format menu and Download button are outlined."></a><figcaption>Pick a File format, then click Download.</figcaption></figure>
+      </div>
+      <aside><b>Download button grey?</b><br>The panel may have found no suitable edits. If the words won’t fit your PDF, try the Word file or a different page count.</aside>
+    </section>
+    <section id="referrals">
+      <header>Rezoom <span>7 / 7</span></header>
+      <h2 class="title">Ask for a referral</h2>
+      <div class="with-shot">
+        <figure class="shot"><a href="guide-images/referral.png"><img src="guide-images/referral.png" alt="LinkedIn referral messages is marked 1, Use current job page 2, and Generate messages 3."></a></figure>
+        <div>
+      <ol>
+        <li>Expand <b>LinkedIn referral messages</b>. Choose whether you already know the person and select their role.</li>
+        <li>Click <b>Use current job page</b>. Check the job title and company. Add a first name and a short example of your work if you like.</li>
+        <li>Click <b>Generate messages</b>. Pick one and click <b>Copy</b>. Paste it into LinkedIn, review it and send it yourself. For a new connection, send the invitation first.</li>
+      </ol>
+          <figure class="shot"><a href="guide-images/copy-referral.png"><img src="guide-images/copy-referral.png" alt="The Copy button beside the invitation is outlined."></a><figcaption>Click Copy beside the message you want.</figcaption></figure>
+        </div>
+      </div>
+      <h2>Manage your saved resume</h2>
+      <figure class="shot"><a href="guide-images/manage.png"><img src="guide-images/manage.png" alt="The filename is marked 1, the pencil 2, and the trash icon 3."></a></figure>
+
+      <p>Click the filename <b>(1)</b> to preview your resume, the pencil <b>(2)</b> to replace it, or the trash icon <b>(3)</b> to remove it from Chrome. Downloaded copies remain in your Downloads folder.</p>
+    </section>
+  </main>
+</body>
+</html>

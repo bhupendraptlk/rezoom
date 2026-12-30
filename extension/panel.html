@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rezoom</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-mark" viewBox="0 0 24 24"><path d="M5 3h9l5 5v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z M14 3v6h5 M8 15l2 2 5-5"/></symbol>
+    <symbol id="icon-file" viewBox="0 0 24 24"><path d="M5 3h9l5 5v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z M14 3v6h5 M8 13h7 M8 17h7"/></symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24"><path d="m14 6 4 4 M4 20l4.5-1 10-10a2.8 2.8 0 0 0-4-4l-10 10L4 20Z"/></symbol>
+    <symbol id="icon-sparkle" viewBox="0 0 24 24"><path d="M12 3c.9 5.5 3.5 8.1 9 9-5.5.9-8.1 3.5-9 9-.9-5.5-3.5-8.1-9-9 5.5-.9 8.1-3.5 9-9Z"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12 m-4-4 4 4 4-4 M5 16v4h14v-4"/></symbol>
+    <symbol id="icon-external" viewBox="0 0 24 24"><path d="M14 4h6v6 M20 4l-9 9 M10 5H5v14h14v-5"/></symbol>
+    <symbol id="icon-scan" viewBox="0 0 24 24"><path d="M8 4H4v4 m12-4h4v4 m0 8v4h-4 m-8 0H4v-4 M3 12h18"/></symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6 M20 5v6h-6"/></symbol>
+  </svg>
+  <header class="top">
+    <div class="identity">
+      <span class="brand-icon"><svg><use href="#icon-mark"></use></svg></span>
+      <div><h1>Rezoom</h1><a class="guide-link" href="guide.html" target="_blank" rel="noopener">How to use</a></div>
+    </div>
+    <details class="connection" id="connection">
+      <summary id="connection-label" title="Choose an AI provider and model"><span class="dot"></span><span id="connection-text">Checking</span></summary>
+      <div class="connection-body">
+        <label for="provider">AI provider</label>
+        <select id="provider" disabled><option value="ollama">Ollama (local)</option></select>
+        <div id="local-settings">
+          <label for="model">Installed model</label>
+          <div class="model-row">
+            <select id="model" disabled><option value="">No model selected</option></select>
+            <button id="refresh" class="icon-button" aria-label="Refresh Ollama models" title="Refresh Ollama models"><svg><use href="#icon-refresh"></use></svg></button>
+          </div>
+        </div>
+        <form id="cloud-settings" hidden autocomplete="off">
+          <label for="cloud-model">API model ID</label>
+          <input id="cloud-model" required maxlength="128" spellcheck="false">
+          <p id="disclosure"></p>
+          <div id="pairing">
+            <label for="api-key" id="key-label">API key</label>
+            <input id="api-key" type="password" required autocomplete="off" spellcheck="false" maxlength="2048">
+            <p>Use a restricted key. Chrome keeps it in memory until you disconnect, switch providers or restart Chrome.</p>
+            <button class="secondary" type="submit" id="connect">Allow and connect</button>
+          </div>
+          <button class="secondary" type="button" id="disconnect" hidden>Disconnect and forget key</button>
+        </form>
+        <p id="connection-help" role="status"></p>
+        <p class="origin" id="origin"></p>
+      </div>
+    </details>
+  </header>
+
+  <main>
+    <section aria-labelledby="resume-label">
+      <h2 id="resume-label">Your resume</h2>
+      <div class="resume card">
+        <span class="file-icon"><svg><use href="#icon-file"></use></svg></span>
+        <button class="resume-name" id="view" type="button">
+          <span id="filename">Upload a resume</span>
+          <small id="file-detail">Word, PDF or plain text</small>
+        </button>
+        <button id="edit" class="icon-button" title="Replace resume" aria-label="Replace resume" hidden><svg><use href="#icon-edit"></use></svg></button>
+        <button id="remove" class="icon-button" title="Remove resume" aria-label="Remove resume" hidden><svg><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7"/></svg></button>
+        <input id="upload" type="file" accept=".docx,.pdf,.txt" hidden>
+      </div>
+    </section>
+    <details id="referrals" class="card">
+      <summary>LinkedIn referral messages</summary>
+      <form id="referral-form">
+        <div class="referral-fields">
+          <label>Connection
+            <select id="relationship">
+              <option value="new">New connection</option>
+              <option value="existing">Existing connection</option>
+            </select>
+          </label>
+          <label>Recipient
+            <select id="recipient">
+              <option value="employee">Employee (e.g. SDE-2)</option>
+              <option value="lead">Lead or manager</option>
+              <option value="hiring">Hiring manager</option>
+            </select>
+          </label>
+        </div>
+        <button type="button" id="use-posting" class="secondary">Use current job page</button>
+        <label>Job title
+          <input id="role" required maxlength="100" placeholder="Software Engineer II">
+        </label>
+        <div class="referral-fields">
+          <label>Company
+            <input id="company" required maxlength="60" placeholder="Company name">
+          </label>
+          <label>First name (optional)
+            <input id="first-name" maxlength="40" placeholder="[Name]">
+          </label>
+        </div>
+        <label>Experience to highlight (optional)
+          <input id="highlight" maxlength="110" placeholder="I’ve built APIs with Node.js and PostgreSQL.">
+          <small>Check match can suggest skills from your resume.</small>
+        </label>
+        <button class="primary" id="write-messages">Generate messages</button>
+        <p id="referral-status" role="status" class="muted"></p>
+      </form>
+      <div id="drafts"></div>
+    </details>
+    <section aria-labelledby="job-label">
+      <h2 id="job-label">Current job page</h2>
+      <div class="job card">
+        <p id="job-name">Check the posting in your active tab.</p>
+        <p id="job-source" class="muted">Open a posting and click the toolbar icon on that tab.</p>
+      </div>
+      <p id="cloud-notice" hidden></p>
+      <button id="match" class="primary" disabled><svg><use href="#icon-scan"></use></svg>Check match</button>
+    </section>
+    <div class="progress-group"><div id="feedback" role="status" aria-live="polite" hidden></div><p id="eta" hidden></p></div>
+    <section id="results" aria-labelledby="verdict" hidden>
+      <div class="verdict card" id="verdict-card">
+        <div><div class="muted" id="verdict-label">Uploaded resume verdict</div><h2 id="verdict"></h2></div>
+        <span id="coverage"></span>
+      </div>
+      <div class="skill-section">
+        <h3>Job skills</h3>
+        <div id="skills"></div>
+      </div>
+      <details id="other" class="other card" hidden>
+        <summary>Other requirements</summary>
+        <div id="requirements"></div>
+      </details>
+    </section>
+    <section aria-labelledby="tailor-label">
+      <h2 id="tailor-label">Tailor a copy</h2>
+      <div class="tailor card">
+        <p id="tailor-info">Surface job skills your experience already supports.</p>
+        <label id="page-options" hidden>PDF pages
+          <select id="page-count" aria-describedby="tailor-info"></select>
+        </label>
+        <details class="experience">
+          <summary>Add relevant experience</summary>
+          <label for="experience">Enter one skill you’ve used per line, followed by where or how you used it.</label>
+          <textarea id="experience" rows="3" maxlength="1800" placeholder="Unit testing: Wrote Jest tests for backend services"></textarea>
+        </details>
+        <div class="tailor-actions">
+          <button class="secondary" id="generate" disabled><svg><use href="#icon-sparkle"></use></svg>Generate resume</button>
+          <button class="icon-button download" id="download" title="Download generated resume" aria-label="Download generated resume" disabled><svg><use href="#icon-download"></use></svg></button>
+        </div>
+        <details id="changes" hidden>
+          <summary id="change-summary"></summary>
+          <ul id="change-list"></ul>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div id="privacy-status"></div>
+    <div class="credit">
+      Made with ❤️ by
+      <a href="https://github.com/bhupendraptlk" target="_blank" rel="noopener noreferrer" aria-label="bhupendraptlk on GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-.95-2.7-.95-.36-.93-.89-1.18-.89-1.18-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.13 0 0 .67-.21 2.2.82a7.7 7.7 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.11.16 1.93.08 2.13.51.56.82 1.28.82 2.15 0 3.08-1.87 3.75-3.65 3.95.29.25.54.74.54 1.49v2.21c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/>
+        </svg>
+        bhupendraptlk
+      </a>
+    </div>
+  </footer>
+  <dialog id="export-dialog" aria-labelledby="export-title">
+    <form id="export-form">
+      <h2 id="export-title">Download tailored resume</h2>
+      <label for="export-format">File format</label>
+      <select id="export-format"></select>
+      <p class="muted" id="export-note"></p>
+      <p id="export-error" role="alert"></p>
+      <div class="export-actions">
+        <button class="secondary" value="cancel">Cancel</button>
+        <button class="primary" id="export-confirm" value="download">Download</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="panel.js"></script>
+</body>
+</html>

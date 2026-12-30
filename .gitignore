@@ -1,0 +1,17 @@
+node_modules/
+extension/vendor/
+.DS_Store
+dist/
+*.zip
+*.crx
+*.pem
+*.key
+*.log
+*.pdf
+*.docx
+*.txt
+.env*
+.npmrc
+coverage/
+.idea/
+.vscode/

@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Rezoom",
+  "version": "1.5.1",
+  "description": "Compare a resume with a job posting, tailor a copy and draft referral messages. Use Ollama or connect OpenAI, Claude or Grok.",
+  "minimum_chrome_version": "120",
+  "permissions": ["activeTab", "scripting", "sidePanel", "storage"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "optional_host_permissions": ["https://api.openai.com/*", "https://api.anthropic.com/*", "https://api.grok.com/*"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "Rezoom",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "side_panel": { "default_path": "panel.html" },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' http://127.0.0.1:11434 https://api.openai.com https://api.anthropic.com https://api.grok.com;"
+  }
+}

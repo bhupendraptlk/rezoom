@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; img-src 'self' blob: data:; font-src 'self' blob: data:; frame-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Resume Preview</title>
+  <link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+  <header>
+    <div><h1 id="title">Resume preview</h1><p>Original upload</p></div>
+    <button id="download" disabled>Download original</button>
+  </header>
+  <p id="status" role="status">Opening resume…</p>
+  <main id="preview" aria-label="Uploaded resume"></main>
+  <script src="vendor/jszip.js"></script>
+  <script src="vendor/docx-preview.js"></script>
+  <script type="module" src="viewer.js"></script>
+</body>
+</html>
